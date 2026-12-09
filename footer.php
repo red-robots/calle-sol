@@ -106,7 +106,7 @@
 
 
 $active = get_field('toggle_on', 'option');
-if( $active[0] == 'turnon' && is_front_page() ) {
+if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front_page() ) {
 ?>
 <?php if(is_front_page()) { ?>
 	<script type="text/javascript">
