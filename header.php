@@ -67,6 +67,11 @@ $btnLink = get_field('button_link', 'option');
 
 			<div class="order-rez-wrap desk">
 				
+				<div class="order-n-delivery ">
+						<a class="first" href="/contact">
+							Contact
+						</a>
+					</div>
 				<?php if( $order ) { ?>
 					<div class="order-n-delivery ">
 						<a class="first" href="#">
@@ -78,7 +83,7 @@ $btnLink = get_field('button_link', 'option');
 								<div class="drop">
 									<a href="<?php echo $o['link']; ?>">
 										<div class="img">
-											<img src="<?php echo $o['logo']['url']; ?>">
+											<img src="<?php echo $o['logo']['url']; ?>" alt="">
 										</div>
 										<div class="tesxt"><?php echo $o['text']; ?></div>
 									</a>
@@ -87,6 +92,26 @@ $btnLink = get_field('button_link', 'option');
 						</div>
 					</div>
 				<?php } ?>
+				
+				<style>
+					.phone-links{
+						width: 210px;
+						display: inline;
+						color: rgb(0, 126, 165);
+					}
+					.phone-links a{
+						font-size: 14px;
+						text-decoration: none;
+						color: rgb(0, 126, 165);
+					}
+				</style>
+				
+<!-- 				<div class="phone-links">
+					<a href="tel:7045658291">704-565-8291</a>/
+					<a href="tel:7046261022">704-626-1022 </a>
+				</div> -->
+				
+				
 
 				<?php if( $reservations ) { ?>
 					<div class="order-n-delivery ">
@@ -119,13 +144,13 @@ $btnLink = get_field('button_link', 'option');
 			<?php if( is_front_page() ) { ?>
 	             <h1 class="logo">
 		            <a href="<?php bloginfo('url'); ?>">
-		            	<img src="<?php bloginfo( 'template_url' ); ?>/images/logo.png" alt="Calle Sole">
+		            	<img src="<?php bloginfo( 'template_url' ); ?>/images/logo.png" alt="Calle Sol, Latin Café & Cevicheria Charlotte NC">
 		            </a>
 	            </h1>
 	        <?php } else { ?>
 	            <div class="logo">
 	            	<a href="<?php bloginfo('url'); ?>">
-		            	<img src="<?php bloginfo( 'template_url' ); ?>/images/logo.png" alt="Calle Sole">
+		            	<img src="<?php bloginfo( 'template_url' ); ?>/images/logo.png" alt="Calle Sol, Latin Café & Cevicheria Charlotte NC">
 		            </a>
 	            </div>
 	        <?php } ?>
@@ -154,7 +179,7 @@ $btnLink = get_field('button_link', 'option');
 									<div class="drop">
 										<a href="<?php echo $o['link']; ?>">
 											<div class="img">
-												<img src="<?php echo $o['logo']['url']; ?>">
+												<img src="<?php echo $o['logo']['url']; ?>" alt="">
 											</div>
 											<div class="tesxt"><?php echo $o['text']; ?></div>
 										</a>
