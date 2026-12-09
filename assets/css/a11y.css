@@ -1,0 +1,189 @@
+/*
+ * Accessibility fixes for the header (loaded after style.css, see inc/scripts.php).
+ * Plain CSS so it ships without a Sass rebuild. Breakpoint: 600px, as in style.css.
+ *
+ * Note: the live site also styles the header from the database (Customizer
+ * "Additional CSS" and a WPCode snippet: the floating Order bar, the mobile
+ * floating ORDER button, dropdown max-height 1200px). Those rules target
+ * "a.first"; the button versions of them are repeated here so the
+ * Order / Reservations buttons look the same as the old links did.
+ */
+
+/* ------------------------------------------------------------------
+ * 1a. Desktop sub-menus
+ * Closed sub-menus were only collapsed to height:0, so screen readers
+ * still read them and Tab still reached their links. visibility:hidden
+ * removes them from both; hover (mouse) and .submenu-open (toggle button)
+ * show them. visibility is animated by the existing "transition: all .4s",
+ * so the sub-menu doesn't vanish before the collapse finishes.
+ * ------------------------------------------------------------------ */
+nav.main-navigation ul.sub-menu {
+	visibility: hidden;
+}
+nav.main-navigation li:hover > ul.sub-menu,
+nav.main-navigation li.submenu-open > ul.sub-menu {
+	visibility: visible;
+}
+nav.main-navigation li.submenu-open > ul.sub-menu {
+	height: auto;
+	padding: 20px 0;
+}
+
+/* Sub-menu toggle: invisible to mouse users (they still use hover), shown
+ * as a small caret when it has keyboard focus or its menu is open.
+ * a11y.js sets left/top next to the parent link. */
+nav.main-navigation .submenu-toggle {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: #007ea5;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	cursor: pointer;
+	line-height: 1;
+	z-index: 2;
+}
+nav.main-navigation .submenu-toggle:focus,
+nav.main-navigation li.submenu-open > .submenu-toggle {
+	width: 18px;
+	height: 18px;
+	clip: auto;
+	overflow: visible;
+}
+nav.main-navigation .submenu-toggle::before {
+	content: "";
+	display: block;
+	width: 0;
+	height: 0;
+	margin: 6px auto 0;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 6px solid currentColor;
+}
+nav.main-navigation li.submenu-open > .submenu-toggle::before {
+	border-top: 0;
+	border-bottom: 6px solid currentColor;
+}
+
+/* ------------------------------------------------------------------
+ * 1b. Mobile menu
+ * The off-canvas menu was only slid off-screen, so its links were still
+ * read and focusable while closed. Hide it once the slide-out finishes.
+ * ------------------------------------------------------------------ */
+button.burger {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+}
+nav.mobilemenu {
+	visibility: hidden;
+	-webkit-transition: -webkit-transform .55s cubic-bezier(0.785, 0.135, 0.15, 0.86), visibility 0s linear .55s;
+	transition: transform .55s cubic-bezier(0.785, 0.135, 0.15, 0.86), visibility 0s linear .55s;
+}
+nav.mobilemenu.show {
+	visibility: visible;
+	-webkit-transition: -webkit-transform .55s cubic-bezier(0.785, 0.135, 0.15, 0.86), visibility 0s linear 0s;
+	transition: transform .55s cubic-bezier(0.785, 0.135, 0.15, 0.86), visibility 0s linear 0s;
+}
+/* style.css gives "ul.main" items "transition: all" with staggered delays;
+ * if that markup is ever used, don't let it delay visibility too (links
+ * would stay unfocusable for up to ~1.5s after the menu opens). */
+nav.mobilemenu ul.main li {
+	transition-property: transform, opacity, color;
+}
+nav.mobilemenu ul.main a {
+	transition-property: color, opacity, background-color;
+}
+
+/* ------------------------------------------------------------------
+ * 3. Order / Reservations buttons (were <a href="#">)
+ * Same look as "header.site-header .order-n-delivery a.first".
+ * ------------------------------------------------------------------ */
+header.site-header .order-n-delivery button.first {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-block;
+	border: 0;
+	background-color: #f24c2e;
+	color: #fff;
+	padding: 8px 20px;
+	/* The link was inline, so its padding didn't take up line height. */
+	margin: -8px 0;
+	text-align: center;
+	border-radius: 5px;
+	text-transform: uppercase;
+	text-decoration: none;
+	font: inherit;
+	letter-spacing: inherit;
+	line-height: inherit;
+	vertical-align: baseline;
+	cursor: pointer;
+	-webkit-transition: all ease .2s;
+	transition: all ease .2s;
+}
+header.site-header .order-n-delivery button.first:hover {
+	-webkit-box-shadow: 0px 2px 28px 6px rgba(255, 255, 255, 0.96);
+	box-shadow: 0px 2px 28px 6px rgba(255, 255, 255, 0.96);
+	border-radius: 0;
+}
+
+/* Closed lists: hidden from screen readers and Tab (style.css made them
+ * visibility:visible from 600px up, only collapsed to max-height:0). */
+header.site-header .order-n-delivery .dropdown {
+	visibility: hidden;
+}
+header.site-header .order-n-delivery:hover .dropdown,
+header.site-header .order-n-delivery.options-open .dropdown {
+	visibility: visible;
+}
+header.site-header .order-n-delivery.options-open .dropdown {
+	max-height: 1200px;
+	padding: 10px;
+}
+
+/* Floating ORDER button on phones (repeats the Customizer rules for a.first). */
+@media (max-width: 599px) {
+	header.site-header .order-rez-wrap.desk button.first {
+		display: block;
+		margin: 0 0 10px;
+		padding: 14px 24px;
+		font-size: 15px;
+		border-radius: 10px;
+		-webkit-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+	}
+	header.site-header .order-rez-wrap.desk .order-n-delivery.options-open .dropdown {
+		overflow-y: auto;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * Visible keyboard focus for the controls above (normalize.css removes
+ * the default outline on buttons).
+ * ------------------------------------------------------------------ */
+.site-header button:focus-visible,
+.site-header .dropdown a:focus-visible,
+.site-header .order-n-delivery a.first:focus-visible,
+nav.main-navigation a:focus-visible,
+nav.mobilemenu a:focus-visible {
+	outline: 2px solid #007ea5;
+	outline-offset: 2px;
+	-webkit-box-shadow: 0 0 0 4px #fff;
+	box-shadow: 0 0 0 4px #fff;
+}
+.site-header .dropdown a:focus-visible,
+.site-header .order-n-delivery button.first:focus-visible,
+.site-header .order-n-delivery a.first:focus-visible {
+	outline-color: #fff;
+	-webkit-box-shadow: 0 0 0 4px #007ea5;
+	box-shadow: 0 0 0 4px #007ea5;
+}

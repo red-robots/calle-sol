@@ -47,12 +47,12 @@ $btnLink = get_field('button_link', 'option');
 <?php if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front_page() ) { ?>
 	<div style="display: none;">
 		<div class='ajax popup' >
-			<a href="<?php echo $btnLink; ?>" target="_blank">
-				<?php echo $offer; ?>
+			<a href="<?php echo $btnLink; ?>" target="_blank" rel="noopener">
+				<?php echo $offer; ?><span class="sr new-tab-note"> (opens in a new tab)</span>
 			</a>
 		<br>
 			<div class="view-btn">
-				<a href="<?php echo $btnLink; ?>" target="_blank"><?php echo $btnText; ?></a>
+				<a href="<?php echo $btnLink; ?>" target="_blank" rel="noopener"><?php echo $btnText; ?><span class="sr new-tab-note"> (opens in a new tab)</span></a>
 			</div>
 		</div>
 	</div>
@@ -74,10 +74,8 @@ $btnLink = get_field('button_link', 'option');
 					</div>
 				<?php if( $order ) { ?>
 					<div class="order-n-delivery ">
-						<a class="first" href="#">
-							Order
-						</a>
-						<div class="dropdown">
+						<button type="button" class="first options-toggle" id="order-toggle" aria-expanded="false" aria-controls="order-options">Order</button>
+						<div class="dropdown" id="order-options">
 							<?php foreach( $order as $o ) { ?>
 								
 								<div class="drop">
@@ -115,11 +113,8 @@ $btnLink = get_field('button_link', 'option');
 
 				<?php if( $reservations ) { ?>
 					<div class="order-n-delivery ">
-						<a class="first" href="#">
-							Reservations
-							
-						</a>
-						<div class="dropdown ">
+						<button type="button" class="first options-toggle" id="reservations-toggle" aria-expanded="false" aria-controls="reservations-options">Reservations</button>
+						<div class="dropdown " id="reservations-options">
 							<?php foreach( $reservations as $r ) { ?>
 								
 								<div class="drop padding">

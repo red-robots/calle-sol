@@ -310,3 +310,15 @@ class WP_Image_Size_Limit {
 }
 $WP_Image_Size_Limit = new WP_Image_Size_Limit;
 add_action('admin_head', array($WP_Image_Size_Limit, 'load_styles'));
+
+/*-------------------------------------
+  Accessibility: menu items set to open in a new tab tell screen
+  reader users so (assets/js/a11y.js covers links added elsewhere).
+---------------------------------------*/
+function bellaworks_menu_new_tab_note( $title, $item, $args, $depth ) {
+  if ( isset( $item->target ) && $item->target === '_blank' ) {
+    $title .= '<span class="sr new-tab-note"> (opens in a new tab)</span>';
+  }
+  return $title;
+}
+add_filter( 'nav_menu_item_title', 'bellaworks_menu_new_tab_note', 10, 4 );

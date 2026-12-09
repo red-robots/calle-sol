@@ -42,17 +42,17 @@
 				<div class="social">
 					<div class="flex">
 						<?php if( $facebook ) {?>
-							<a href="<?php echo $facebook; ?>">
+							<a href="<?php echo $facebook; ?>" aria-label="Calle Sol on Facebook">
 								<i class="fab fa-facebook-square"></i>
 							</a>
 							<?php } ?>
 						<?php if( $twitter ) {?>
-							<a href="<?php echo $twitter; ?>">
+							<a href="<?php echo $twitter; ?>" aria-label="Calle Sol on Twitter">
 								<i class="fab fa-twitter"></i>
 							</a>
 							<?php } ?>
 						<?php if( $instagram ) {?>
-							<a href="<?php echo $instagram; ?>">
+							<a href="<?php echo $instagram; ?>" aria-label="Calle Sol on Instagram">
 								<i class="fab fa-instagram"></i>
 							</a>
 							<?php } ?>
@@ -79,8 +79,8 @@
 							$alt = isset($footer_logo_names[$host]) ? $footer_logo_names[$host] : ( ($f['logo'] && $f['logo']['alt']) ? $f['logo']['alt'] : ( $f['logo'] ? $f['logo']['title'] : '' ) );
 							?>
 							<?php if ($logo && $link) { ?>
-							<a href="<?php echo $link['url'] ?>" target="<?php echo $link['target'] ?>">
-								<img alt="<?php echo esc_attr( $alt ) ?>" src="<?php echo $logo ?>" />
+							<a href="<?php echo $link['url'] ?>" target="<?php echo $link['target'] ?>"<?php echo ( $link['target'] == '_blank' ) ? ' rel="noopener"' : '' ?>>
+								<img alt="<?php echo esc_attr( $alt ) ?>" src="<?php echo $logo ?>" /><?php if ( $link['target'] == '_blank' ) { ?><span class="sr new-tab-note"> (opens in a new tab)</span><?php } ?>
 							</a>
 							<?php } else { ?>
 								<?php if ($logo) { ?>
@@ -92,7 +92,7 @@
 					<?php } ?>
 				</div>
 
-				<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank">BW</a></div>
+				<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank" rel="noopener">BW<span class="sr new-tab-note"> (opens in a new tab)</span></a></div>
 				
 			</div>
 
