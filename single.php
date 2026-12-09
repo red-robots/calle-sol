@@ -9,8 +9,18 @@
 
 get_header(); ?>
 
+<style>
+	.single-post .wrapper:has(.post) {
+ 
+	background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, .98) 100%);
+
+}
+</style>
+
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main" role="main">
+			<div class="hero">
+				<div class="wrapper">	
 
 		<?php
 		while ( have_posts() ) : the_post();
@@ -26,7 +36,8 @@ get_header(); ?>
 
 		endwhile; // End of the loop.
 		?>
-
+				</div>
+			</div>
 		</main><!-- #main -->
 	</div><!-- #primary -->
 

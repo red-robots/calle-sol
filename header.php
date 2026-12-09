@@ -81,7 +81,7 @@ $btnLink = get_field('button_link', 'option');
 								<div class="drop">
 									<a href="<?php echo $o['link']; ?>">
 										<div class="img">
-											<img src="<?php echo $o['logo']['url']; ?>" alt="">
+											<img src="<?php echo $o['logo']['url']; ?>" alt="<?php echo $o['logo']['alt']; ?>">
 										</div>
 										<div class="tesxt"><?php echo $o['text']; ?></div>
 									</a>
@@ -174,7 +174,7 @@ $btnLink = get_field('button_link', 'option');
 									<div class="drop">
 										<a href="<?php echo $o['link']; ?>">
 											<div class="img">
-												<img src="<?php echo $o['logo']['url']; ?>" alt="">
+												<img src="<?php echo $o['logo']['url']; ?>" alt="<?php echo $o['logo']['alt']; ?>">
 											</div>
 											<div class="tesxt"><?php echo $o['text']; ?></div>
 										</a>

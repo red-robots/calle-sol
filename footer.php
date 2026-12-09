@@ -11,17 +11,6 @@
 	$twitter = get_field("twitter","option");
 	$instagram = get_field("instagram","option");
 	$footer_logos = get_field("fs_group","option");
-	// Partner logo names as the live site shows them (reconstructed from the
-	// served HTML, 2026-12-09; the media titles are only file names).
-	$footer_logo_names = array(
-		'fsfoodgroup.com'           => 'FS Food Group',
-		'yafokitchen.com'           => 'Yafo Kitchen',
-		'plateperfectcatering.com'  => 'Plate Perfect Catering',
-		'mamaricottas.com'          => "Mama Ricotta's",
-		'littlemamasitalian.com'    => "Little Mama's Italian",
-		'pacostacosandtequila.com'  => "Paco's Tacos & Tequila",
-		'midwoodsmokehouse.com'     => 'Midwood Smokehouse',
-	);
 	?>
 	<footer id="colophon" class="site-footer" role="contentinfo">
 		<div class="footer-content cf">
@@ -75,16 +64,14 @@
 						<?php foreach ($footer_logos as $f) { 
 							$logo = ($f['logo']) ? $f['logo']['url']:'';
 							$link = ($f['link']) ? parse_external_url($f['link']):'';
-							$host = ($f['link']) ? preg_replace('/^www\./', '', (string) parse_url($f['link'], PHP_URL_HOST)) : '';
-							$alt = isset($footer_logo_names[$host]) ? $footer_logo_names[$host] : ( ($f['logo'] && $f['logo']['alt']) ? $f['logo']['alt'] : ( $f['logo'] ? $f['logo']['title'] : '' ) );
 							?>
 							<?php if ($logo && $link) { ?>
 							<a href="<?php echo $link['url'] ?>" target="<?php echo $link['target'] ?>"<?php echo ( $link['target'] == '_blank' ) ? ' rel="noopener"' : '' ?>>
-								<img alt="<?php echo esc_attr( $alt ) ?>" src="<?php echo $logo ?>" /><?php if ( $link['target'] == '_blank' ) { ?><span class="sr new-tab-note"> (opens in a new tab)</span><?php } ?>
+								<img src="<?php echo $logo ?>" alt="<?php echo esc_attr( $f['logo']['title'] ) ?>" /><?php if ( $link['target'] == '_blank' ) { ?><span class="sr new-tab-note"> (opens in a new tab)</span><?php } ?>
 							</a>
 							<?php } else { ?>
 								<?php if ($logo) { ?>
-								<img alt="<?php echo esc_attr( $alt ) ?>" src="<?php echo $logo ?>" />	
+								<img src="<?php echo $logo ?>" alt="<?php echo $f['logo']['title'] ?>" />	
 								<?php } ?>
 							<?php } ?>	
 						<?php } ?>
