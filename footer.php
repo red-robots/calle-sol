@@ -99,9 +99,23 @@ if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front
 	<script type="text/javascript">
 		jQuery(document).ready(function ($) {
 			// Popup
+			// Accessibility: name the dialog, mark it modal, and put focus
+			// somewhere sensible after it closes (it opens on load, so there
+			// is no earlier focus to return to). No visual change.
 			$.colorbox({
 				inline:true, href:".ajax",
-				maxWidth:'80%'
+				maxWidth:'80%',
+				returnFocus: false,
+				onComplete: function () {
+					$('#colorbox').attr({ 'aria-modal': 'true', 'aria-label': 'Special offer' });
+				},
+				onClosed: function () {
+					var page = document.getElementById('page');
+					if (page) {
+						page.setAttribute('tabindex', '-1');
+						page.focus({ preventScroll: true });
+					}
+				}
 			});
 		});
 	</script>

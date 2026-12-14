@@ -187,3 +187,12 @@ nav.mobilemenu a:focus-visible {
 	-webkit-box-shadow: 0 0 0 4px #007ea5;
 	box-shadow: 0 0 0 4px #007ea5;
 }
+
+/* ------------------------------------------------------------------
+ * #page gets programmatic focus after the homepage pop-up closes
+ * (footer.php), so keyboard users start again from the top. It is not
+ * a control, so it shows no focus ring.
+ * ------------------------------------------------------------------ */
+#page:focus {
+	outline: none;
+}

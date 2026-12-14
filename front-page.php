@@ -25,13 +25,13 @@
 		<div class="hero">
 			<div class="wrapper">
 				<?php if( $hero ) { ?>
-					<img src="<?php echo $hero['url']; ?>" alt="<?php echo $hero['alt']; ?>">
+					<img src="<?php echo $hero['url']; ?>" alt="<?php echo esc_attr( $hero['alt'] ); ?>">
 				<?php } ?>
 			</div>
 		</div>
 		<div class="diamonds"></div>
 	</main><!-- #main -->
-	<section class="brown home">
+	<section class="brown home" role="region" aria-label="About Calle Sol">
 		<?php the_content(); 
 		// echo '</pre>';
 		// 	print_r($newTab);
