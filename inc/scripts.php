@@ -42,14 +42,14 @@ function bellaworks_scripts() {
 		'bellaworks-a11y',
 		get_template_directory_uri() . '/assets/css/a11y.css',
 		array( 'bellaworks-style' ),
-		'1.1'
+		'1.2'
 	);
 
 	wp_enqueue_script(
 		'bellaworks-a11y',
 		get_template_directory_uri() . '/assets/js/a11y.js',
 		array( 'jquery', 'bellaworks-custom' ),
-		'1.1',
+		'1.2',
 		true
 	);
 
